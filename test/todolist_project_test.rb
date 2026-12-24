@@ -4,7 +4,7 @@ Minitest::Reporters.use!
 
 require_relative '../lib/todolist_project'
 
-class TodoListTest < MiniTest::Test
+class TodoListTest < Minitest::Test
   def setup
     @todo1 = Todo.new('Buy milk')
     @todo2 = Todo.new('Clean room')
@@ -101,6 +101,17 @@ class TodoListTest < MiniTest::Test
     assert_raises(IndexError) { @list.remove_at(100) }
     @list.remove_at(1)
     assert_equal([@todo1, @todo3], @list.to_a)
+  end
+
+  def test_remove_at_only_removes_the_selected_duplicate
+    duplicate = Todo.new('Clean room')
+    @list.add(duplicate)
+
+    removed = @list.remove_at(1)
+
+    assert_same(@todo2, removed)
+    assert_equal([@todo1, @todo3, duplicate], @list.to_a)
+    assert_same(duplicate, @list.last)
   end
 
   def test_to_s

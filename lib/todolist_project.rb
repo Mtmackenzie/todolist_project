@@ -99,7 +99,8 @@ class TodoList
   end
 
   def remove_at(idx)
-    @todos.delete(item_at(idx))
+    item_at(idx) # Raise IndexError if the index is out of bounds.
+    @todos.delete_at(idx)
   end
 
   def to_s
